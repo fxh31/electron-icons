@@ -1,10 +1,11 @@
 {
   "name": "electron-icons",
+  "publisher": "ferhannah",
   "displayName": "ELectron Icons",
   "description": "Generate Electron app icon PNGs from a single source image.",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.105.1"
+    "vscode": "^1.106.0"
   },
   "categories": [
     "Other"
@@ -37,17 +38,19 @@
     "watch": "tsc -watch -p ./",
     "pretest": "pnpm run compile && pnpm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
-    "@types/vscode": "^1.108.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.52.0",
+    "@types/vscode": "^1.106.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.7.1",
     "eslint": "^9.39.2",
     "typescript": "^5.9.3",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "typescript-eslint": "^8.52.0"
   },
   "dependencies": {
     "sharp": "^0.33.5"
