@@ -3,7 +3,7 @@
   "publisher": "ferhannah",
   "displayName": "ELectron Icons",
   "description": "Generate Electron app icon PNGs from a single source image.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "engines": {
     "vscode": "^1.106.0"
   },
@@ -28,6 +28,11 @@
           "type": "string",
           "default": "icon-{size}x{size}.png",
           "markdownDescription": "输出文件名模板。使用 `{size}` 作为尺寸占位符，例如 `icon-{size}x{size}.png`。"
+        },
+        "electron-icons.sizesInput": {
+          "type": "string",
+          "default": "16|24|32|48|64|72|96|128|256|512|1024",
+          "markdownDescription": "要生成的尺寸，使用 `|` 分隔，例如 `16|32|128`。(留空或无效将使用默认全尺寸)"
         }
       }
     }
@@ -39,7 +44,7 @@
     "pretest": "pnpm run compile && pnpm run lint",
     "lint": "eslint src",
     "test": "vscode-test",
-    "package": "vsce package"
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",

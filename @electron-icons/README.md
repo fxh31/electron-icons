@@ -15,6 +15,7 @@ Generate common Electron app icon PNG sizes from a single source image.
 
 ## Configuration
 - `electron-icons.filenameTemplate`: Output filename template. Use `{size}` as a placeholder, default `icon-{size}x{size}.png`.
+- `electron-icons.sizesInput`: Sizes to generate, pipe-separated, e.g. `16|32|128`. Empty/invalid falls back to defaults `16|24|32|48|64|72|96|128|256|512|1024`.
 
 ## Notes
 - Generated PNGs are suitable for Electron / electron-builder multi-platform packaging.

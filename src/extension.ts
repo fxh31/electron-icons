@@ -3,7 +3,7 @@ import * as path from 'path';
 import { promises as fs } from 'fs';
 import sharp from 'sharp';
 
-const ICON_SIZES = [16, 24, 32, 48, 64, 72, 96, 128, 256, 512, 1024];
+const DEFAULT_ICON_SIZES = [16, 24, 32, 48, 64, 72, 96, 128, 256, 512, 1024];
 const SUPPORTED_FORMATS = ['png', 'jpg', 'jpeg', 'svg', 'webp'];
 
 export function activate(context: vscode.ExtensionContext) {
@@ -18,6 +18,7 @@ export function activate(context: vscode.ExtensionContext) {
 					'filenameTemplate',
 					'icon-{size}x{size}.png'
 				);
+				const iconSizes = getConfiguredSizes(config);
 
 				const sourceUri = await askForSourceImage();
 				if (!sourceUri) {
@@ -39,10 +40,10 @@ export function activate(context: vscode.ExtensionContext) {
 					},
 					async (progress) => {
 						let completed = 0;
-						const total = ICON_SIZES.length;
+						const total = iconSizes.length;
 
 						await Promise.all(
-							ICON_SIZES.map(async (size) => {
+							iconSizes.map(async (size) => {
 								const fileName = resolveFileName(filenameTemplate, size);
 								const outputPath = path.join(outputDir, fileName);
 
@@ -135,6 +136,23 @@ async function askForOutputDirectory(source: vscode.Uri): Promise<string | undef
 
 async function ensureDirectory(dirPath: string): Promise<void> {
 	await fs.mkdir(dirPath, { recursive: true });
+}
+
+function getConfiguredSizes(config: vscode.WorkspaceConfiguration): number[] {
+	const sizesInput = config.get<string | undefined>('sizesInput');
+	if (!sizesInput) {
+		return DEFAULT_ICON_SIZES;
+	}
+
+	const parsed = sizesInput
+		.split('|')
+		.map((part) => Number(part.trim()))
+		.filter((value) => Number.isFinite(value) && value > 0);
+
+	const uniqueSorted = Array.from(new Set(parsed)).sort((a, b) => a - b);
+	const selected = uniqueSorted.length > 0 ? uniqueSorted : DEFAULT_ICON_SIZES;
+
+	return selected;
 }
 
 function resolveFileName(template: string, size: number): string {

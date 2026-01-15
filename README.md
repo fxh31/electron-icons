@@ -15,6 +15,7 @@
 
 ### 可配置项
 - `electron-icons.filenameTemplate`: 输出文件名模板，使用 `{size}` 作为占位符，默认 `icon-{size}x{size}.png`。
+- `electron-icons.sizesInput`: 要生成的尺寸，使用 `|` 分隔，例如 `16|32|128`。留空或无效时使用默认尺寸 `16|24|32|48|64|72|96|128|256|512|1024`。
 
 ## 备注
 - 生成的 PNG 可直接用于 Electron / electron-builder 的多平台打包。
