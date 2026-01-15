@@ -3,7 +3,7 @@
   "publisher": "ferhannah",
   "displayName": "ELectron Icons",
   "description": "Generate Electron app icon PNGs from a single source image.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.106.0"
   },
@@ -39,7 +39,7 @@
     "pretest": "pnpm run compile && pnpm run lint",
     "lint": "eslint src",
     "test": "vscode-test",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
