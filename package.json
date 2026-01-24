@@ -2,10 +2,15 @@
   "name": "electron-icons",
   "publisher": "ferhannah",
   "displayName": "ELectron Icons",
+  "icon": "logo.png",
   "description": "Generate Electron app icon PNGs from a single source image.",
-  "version": "0.0.4",
+  "version": "1.0.0",
   "engines": {
     "vscode": "^1.106.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fxh31/electron-icons"
   },
   "categories": [
     "Other"
